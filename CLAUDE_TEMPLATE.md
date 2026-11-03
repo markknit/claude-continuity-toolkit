@@ -94,6 +94,41 @@ to redo.
   reporting format, requiring explicit user acknowledgment before the
   next phase starts.
 
+### Autonomy checkpoints — settle once per task, not once per surprise
+
+When starting a "resume," "repair," or "extend existing work" task (as
+opposed to greenfield work), ask a single consolidated question before
+diving in: *if more issues of the same general kind turn up as you go,
+should I keep fixing and regenerating on my own judgment and report
+everything at the end, or check in each time a new one surfaces?*
+Whatever the user picks, honor it for the rest of that task instead of
+re-litigating it at each new finding.
+
+This does not relax the Level 2/3 checkpoints above. Phase-boundary
+pauses, golden-fixture diffs, and contract-validator gates still apply
+as scoped. What changes is *how many separate conversational
+round-trips it takes to get permission for a class of decision the
+user already settled*. Concretely:
+- A newly-discovered issue of the *same kind* as one already approved
+  for fixing (e.g., "found 3 more instances of the bug you just said to
+  repair") is a mechanical continuation — proceed without re-asking,
+  under a standing autonomy answer.
+- A decision that changes scope, cost, or risk in a *new* way (e.g.,
+  the first instance of a new failure mode in a session, or a fix that
+  would require a more expensive or riskier method than the one
+  already approved) is a genuine judgment call — surface it, but as
+  one consolidated question covering the whole newly-discovered
+  category, not one question per instance.
+- Actions this file already treats as needing confirmation regardless
+  (a push, spending real budget for the first time in a session) still
+  get confirmed — this is about not re-asking the *same class* of
+  question repeatedly, not about skipping confirmation altogether.
+
+(Distilled from an incident where a resumed repair task surfaced several
+distinct problems in sequence — each individually reasonable to ask
+about — but asking one at a time, serially, cost more turnaround time
+than the decisions themselves warranted.)
+
 ### Why this exists
 
 Long-running agentic sessions drift from their brief even when the
@@ -167,6 +202,17 @@ pick one side.
 **Sanity-check generated code before running it.** A cheap syntax/lint
 check before executing a freshly-written script catches a class of
 failures before they touch real state.
+
+**Third-party installers can silently modify control docs.** A tool
+installer (an MCP server setup, a plugin, a CLI `install` command) may
+append behavioral instructions to `CLAUDE.md`, or merge new entries
+into `.claude/settings.json`, as a side effect of installing itself —
+text that then carries the same authority as hand-written project
+rules without anyone having reviewed or endorsed it, and that can be
+overbroad or wrong for the specific project. Diff what an installer
+wrote into any control doc before committing it, and treat any
+instruction text it added as a proposal to scope or reject — not as
+settled project policy — until it's been reviewed.
 
 ---
 

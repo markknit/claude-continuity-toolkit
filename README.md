@@ -113,3 +113,14 @@ the project-specific example — back into this toolkit's templates.
   amount of process overhead was being applied regardless of how much
   was actually at stake — expensive for small tasks, insufficient for
   ones with a downstream partner depending on exact structure.
+- The "Autonomy checkpoints" subsection came from a resumed repair task
+  that surfaced several distinct problems in sequence, each triggering
+  its own separate approval question as it was found — individually
+  reasonable, but costing more turnaround time serially than the
+  decisions themselves warranted once the user had already stated a
+  general preference.
+- The installer-caveat practice ("third-party installers can silently
+  modify control docs") came from a tool installer appending an
+  overbroad, unreviewed behavioral instruction to a project's
+  `CLAUDE.md` as a side effect of installing itself — discovered days
+  later, after it had already been operating as unstated policy.
